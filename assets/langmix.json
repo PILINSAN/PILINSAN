@@ -1,0 +1,26 @@
+{
+  "title": "Lenguajes y Tecnologías",
+  "_comment": "Valores 0-100. Edita estos valores y ejecuta scripts/radar.py para actualizar el gráfico.",
+  "axes": [
+    {
+      "label": "Python",
+      "value": 90
+    },
+    {
+      "label": "JavaScript / JSX",
+      "value": 92
+    },
+    {
+      "label": "TypeScript",
+      "value": 86
+    },
+    {
+      "label": "HTML / CSS",
+      "value": 90
+    },
+    {
+      "label": "YAML / JSON",
+      "value": 88
+    }
+  ]
+}

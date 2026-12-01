@@ -1,0 +1,30 @@
+{
+  "title": "Stack Técnico — Santiago Pertuz",
+  "_comment": "Valores 0-100. Edita estos valores y ejecuta scripts/radar.py para actualizar el gráfico.",
+  "axes": [
+    {
+      "label": "Python & APIs",
+      "value": 90
+    },
+    {
+      "label": "React & JSX/JS",
+      "value": 92
+    },
+    {
+      "label": "TypeScript & Tailwind",
+      "value": 88
+    },
+    {
+      "label": "E-Commerce (Shopify)",
+      "value": 85
+    },
+    {
+      "label": "Cloudflare Workers",
+      "value": 84
+    },
+    {
+      "label": "Git & Entorno Linux/CLI",
+      "value": 86
+    }
+  ]
+}
