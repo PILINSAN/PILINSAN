@@ -12,10 +12,10 @@
 <br>
 
 <a href="https://github.com/PILINSAN">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=26&amp;duration=2600&amp;pause=900&amp;color=F78CA0&amp;center=true&amp;vCenter=true&amp;width=900&amp;lines=Santiago+Pertuz+%E2%80%94+Desarrollador+y+Estudiante%3BDesarrollo+Web+%7C+APIs+%7C+E-Commerce%3BLUMINA+%E2%80%A2+ELITE+GAMES%3BBogota%2C+Colombia+%7C+%40PILINSAN" alt="Banner animado de Santiago Pertuz">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=26&amp;duration=2600&amp;pause=900&amp;color=C084FC&amp;center=true&amp;vCenter=true&amp;width=900&amp;lines=Santiago+Pertuz+%E2%80%94+Desarrollador+y+Estudiante%3BDesarrollo+Web+%7C+APIs+%7C+E-Commerce%3BLUMINA+%E2%80%A2+ELITE+GAMES%3BBogota%2C+Colombia+%7C+%40PILINSAN" alt="Banner animado de Santiago Pertuz">
 </a>
 
-<img src="https://komarev.com/ghpvc/?username=PILINSAN&style=flat&color=f78ca0&label=profile+views" alt="profile views">
+<img src="https://komarev.com/ghpvc/?username=PILINSAN&style=flat&color=a855f7&label=profile+views" alt="profile views">
 
 </div>
 
@@ -24,7 +24,7 @@
 ## `$ elite_games`
 
 <p align="center">
-  <img src="assets/elite-games-retro.gif" width="872" alt="Ventana retro animada con gato pixelado">
+  <img src="assets/elite-games-retro.gif" width="872" alt="Ventana retro animada con gato pixelado para ELITE GAMES">
 </p>
 
 <div align="center">
@@ -42,14 +42,37 @@
 
 <br>
 
+---
+
+## `$ lumina`
+
+<p align="center">
+  <img src="assets/lumina-retro.gif" width="872" alt="Ventana retro animada verde con pingüino para LUMINA">
+</p>
+
 <div align="center">
 
-## `$ cat tech-stack.yaml`
+| Campo | Detalle — **LUMINA** |
+| :--- | :--- |
+| **Función** | Tienda online (Storefront v1 - Colombia) con catálogo Shopify y pedidos contraentrega por WhatsApp |
+| **Stack** | TanStack Start · Nitro · React · TypeScript · Tailwind CSS |
+| **Integración** | Shopify Storefront API + flujo de pedidos contraentrega por WhatsApp |
+| **Despliegue** | Cloudflare Workers (`pilinsan-lumina-web-v1.lumina-colombia.workers.dev`) |
+| **Repositorio** | `PILINSAN/lumina-web-v1` |
+| **Estado** | Activo · desplegado en producción |
 
-<table border="1" cellpadding="14" bgcolor="#17171c">
+</div>
+
+<br>
+
+<div align="center">
+
+## `$ cat tech-stack`
+
+<table border="1" cellpadding="14" bgcolor="#07050e">
   <thead>
     <tr>
-      <th colspan="2" align="left"><code>PILINSAN:~$ cat tech-stack.yaml</code></th>
+      <th colspan="2" align="left"><code>PILINSAN:~$ cat tech-stack</code></th>
     </tr>
   </thead>
   <tbody>
@@ -60,7 +83,7 @@
       </td>
       <td width="50%" valign="top"><code>├─ frontend_y_web:</code><br><br>
         <img src="https://skillicons.dev/icons?i=react,js,ts,tailwind" alt="React, JavaScript, TypeScript y Tailwind CSS"><br>
-        <sub><code>React · Vite · JSX / JavaScript · TypeScript · Tailwind CSS</code></sub>
+        <sub><code>React · Vite · TanStack Start · Nitro · JSX / JS · TS · Tailwind CSS</code></sub>
       </td>
     </tr>
     <tr>
@@ -72,7 +95,7 @@
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>estado: activo&nbsp;&nbsp;·&nbsp;&nbsp;proyecto_destacado: ELITE GAMES</code></td>
+      <td colspan="2"><code>estado: activo&nbsp;&nbsp;·&nbsp;&nbsp;proyectos: ELITE GAMES · LUMINA</code></td>
     </tr>
   </tfoot>
 </table>
@@ -81,7 +104,7 @@
 
 ---
 
-## `$ kubectl get signals --all-namespaces`
+## `$ ./radar-stack`
 
 <p align="center">
   <picture>
@@ -106,13 +129,13 @@
 <div align="center">
 
 <a href="https://github.com/PILINSAN">
-  <img src="https://img.shields.io/badge/GitHub-f78ca0?style=for-the-badge&logo=github&logoColor=1a1a2e" alt="GitHub">
+  <img src="https://img.shields.io/badge/GitHub-a855f7?style=for-the-badge&logo=github&logoColor=000000" alt="GitHub">
 </a>&nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/TU-LINKEDIN">
   <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
 </a>&nbsp;&nbsp;
 <a href="mailto:TU-CORREO@gmail.com">
-  <img src="https://img.shields.io/badge/Gmail-c7a4f5?style=for-the-badge&logo=gmail&logoColor=1a1a2e" alt="Gmail">
+  <img src="https://img.shields.io/badge/Gmail-c084fc?style=for-the-badge&logo=gmail&logoColor=000000" alt="Gmail">
 </a>
 
 </div>
