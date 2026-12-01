@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Genera los banners animados del perfil de GitHub.
+"""Generate the animated GitHub profile banners.
 
-Ejecutar desde la raíz del repositorio:
+Run from the repository root:
     python scripts/banner/generate.py
 
-Requiere: pip install -r scripts/banner/requirements.txt
-Requiere: tu foto en assets/source/portrait.png
-Requiere: íconos en scripts/banner/logos/ (por ejemplo vscode.png)
+Requires: pip install -r scripts/banner/requirements.txt
+Requires: a portrait photo at assets/source/portrait.png
 """
 
 from __future__ import annotations
@@ -35,55 +34,62 @@ HOLD_PARTICLE_COUNT = 2_400
 SEED = 314159
 LOGO_SUFFIXES = {".png", ".webp"}
 LOGO_ALIASES = {"kube": "kubernetes"}
-PREFERRED_LOGO_ORDER = ("vscode", "kubernetes", "linux")
+PREFERRED_LOGO_ORDER = ("vscode", "kubernetes")
 
-PROFILE_ROWS = [
+YAML_ROWS = [
     (0, "perfil", ""),
     (1, "nombre", "Santiago Pertuz"),
-    (1, "rol", "Estudiante"),
-    (1, "ubicacion", "Bogota Colombia"),
+    (1, "rol", "Estudiante de Desarrollo Web"),
+    (1, "ubicacion", "Bogota, Colombia"),
     (1, "focus", "Desarrollo Web · APIs · E-Commerce"),
     (1, "proyectos", "LUMINA · ELITE GAMES"),
     (1, "usuario", "@PILINSAN"),
     (0, "stack", ""),
-    (1, "backend", "Python (venv · uvicorn) · Node.js"),
     (1, "frontend", "React · JSX/JS · TypeScript · Tailwind"),
+    (1, "backend", "Python · FastAPI · Node.js"),
+    (1, "datos", "MySQL · SQLAlchemy · Cloudinary"),
     (1, "nube", "Cloudflare Workers · Git · GitHub"),
     (0, "proyectos_detalle", ""),
     (1, "lumina", "Shopify + WhatsApp COD (Colombia)"),
     (1, "elite_games", "Catalogo de videojuegos (Python/JSX)"),
+    (0, "contacto", ""),
+    (1, "github", "PILINSAN"),
 ]
 
 THEMES = {
     "dark": {
-        "bg":       "#000000",
-        "panel":    "#05070C",
-        "panel2":   "#090D16",
-        "line":     "#A855F7",
-        "muted":    "#B794F4",
-        "text":     "#E9D5FF",
-        "portrait": "#C084FC",
-        "chrome":   "#A855F7",
-        "accent":   "#A855F7",
-        "shadow":   "#000000",
+        "bg":      "#07000D",
+        "panel":   "#0B0014",
+        "panel2":  "#0F0719",
+        "line":    "#4C2A85",
+        "muted":   "#8B6FD0",
+        "text":    "#F0E6F0",
+        "portrait":"#22D3EE",   # cian: contrasta con el morado
+        "chrome":  "#C084FC",
+        "key":     "#A78BFA",
+        "value":   "#FDBA74",
+        "accent":  "#22D3EE",
+        "shadow":  "#A855F7",
     },
     "light": {
-        "bg":       "#000000",
-        "panel":    "#040308",
-        "panel2":   "#07050E",
-        "line":     "#A855F7",
-        "muted":    "#B794F4",
-        "text":     "#E9D5FF",
-        "portrait": "#C084FC",
-        "chrome":   "#A855F7",
-        "accent":   "#A855F7",
-        "shadow":   "#94A3B8",
+        "bg":      "#F6F0FF",
+        "panel":   "#FFFFFF",
+        "panel2":  "#F3EBFF",
+        "line":    "#D6C2F5",
+        "muted":   "#7A63A8",
+        "text":    "#2A1745",
+        "portrait":"#0891B2",
+        "chrome":  "#7C3AED",
+        "key":     "#7C3AED",
+        "value":   "#C2410C",
+        "accent":  "#0891B2",
+        "shadow":  "#C4B5FD",
     },
 }
 
 
 def edge_connected(mask: np.ndarray) -> np.ndarray:
-    """Devuelve los valores verdaderos en mask que conectan con un borde."""
+    """Return true values in ``mask`` that connect to an image edge."""
     connected = np.zeros(mask.shape, dtype=bool)
     queue: deque[tuple[int, int]] = deque()
     height, width = mask.shape
@@ -103,13 +109,17 @@ def edge_connected(mask: np.ndarray) -> np.ndarray:
 
 
 def normalize_logo(image: Image.Image) -> Image.Image:
-    """Centra un ícono en el lienzo de muestreo y limpia fondos blancos opacos."""
+    """Centre an icon on the sampling canvas, extracting opaque white backgrounds."""
     icon = image.convert("RGBA")
     alpha = icon.getchannel("A")
     if alpha.getextrema() == (255, 255):
+        # Remove only light pixels connected to the canvas edge. This keeps light
+        # details enclosed by a dark outline (for example, Linux's belly) opaque.
         gray = np.asarray(ImageOps.grayscale(icon))
         background = edge_connected(gray >= 220)
         visible = ~background
+        # Close tiny anti-aliased gaps in the outline, then fill enclosed light
+        # areas so an opaque source becomes a complete single-colour silhouette.
         visible = np.asarray(
             Image.fromarray((visible * 255).astype("uint8"))
             .filter(ImageFilter.MaxFilter(3))
@@ -121,12 +131,12 @@ def normalize_logo(image: Image.Image) -> Image.Image:
     offset = ((400 - icon.width) // 2, (400 - icon.height) // 2)
     canvas.alpha_composite(icon, offset)
     if canvas.getchannel("A").getbbox() is None:
-        raise ValueError("el ícono no tiene píxeles visibles")
+        raise ValueError("icon has no visible pixels")
     return canvas
 
 
 def load_logo_files() -> dict[str, Image.Image]:
-    """Carga siluetas PNG y WebP desde scripts/banner/logos."""
+    """Load PNG and WebP silhouettes supplied in scripts/banner/logos."""
     loaded: dict[str, Image.Image] = {}
     for path in sorted(LOGOS.iterdir()):
         if not path.is_file() or path.suffix.lower() not in LOGO_SUFFIXES:
@@ -138,18 +148,18 @@ def load_logo_files() -> dict[str, Image.Image]:
 
 
 def make_logos() -> dict[str, Image.Image]:
-    """Carga los íconos PNG/WebP en un orden estable."""
+    """Load user-supplied PNG/WebP icon files in a stable animation order."""
     LOGOS.mkdir(parents=True, exist_ok=True)
     logos = load_logo_files()
     if not logos:
-        raise SystemExit(f"No se encontraron íconos PNG o WebP en {LOGOS.relative_to(ROOT)}")
+        raise SystemExit(f"No PNG or WebP icons found in {LOGOS.relative_to(ROOT)}")
     ordered_names = [name for name in PREFERRED_LOGO_ORDER if name in logos]
     ordered_names.extend(name for name in sorted(logos) if name not in ordered_names)
     return {name: logos[name] for name in ordered_names}
 
 
 def floyd_steinberg(gray: np.ndarray) -> np.ndarray:
-    """Difusión Floyd-Steinberg de 1 bit; True indica píxel activo."""
+    """Serpentine 1-bit Floyd-Steinberg diffusion; True means a lit pixel."""
     work = gray.astype(np.float32) / 255.0
     out = np.zeros_like(work, dtype=bool)
     height, width = work.shape
@@ -175,18 +185,19 @@ def floyd_steinberg(gray: np.ndarray) -> np.ndarray:
 
 
 def portrait_points(theme: str, rng: np.random.Generator) -> np.ndarray:
-    """Devuelve coordenadas x/y en una grilla de 300x340 a partir de la foto."""
+    """Return sampled x/y banner coordinates from a 300x340 dither grid."""
     source = Image.open(SOURCE).convert("RGBA")
+    # Tighter head + shoulders crop so face detail fills the VISUAL.MAP frame.
     w, h = source.size
-    crop_w = int(w * 0.72)
+    crop_w = w
     crop_h = int(crop_w * (340 / 300))
-    left = max(0, (w - crop_w) // 2)
-    top = max(0, int(h * 0.04))
-    crop = source.crop((left, top, min(w, left + crop_w), min(h, top + crop_h))).resize(
-        (300, 340), Image.Resampling.LANCZOS
-    )
+    left = 0
+    top = int(h * 0.135)
+    crop = source.crop((left, top, left + crop_w, top + crop_h)).resize((300, 340), Image.Resampling.LANCZOS)
+    rgb = crop.convert("RGB")
     alpha = np.asarray(crop.getchannel("A"), dtype=np.float32) / 255.0
 
+    # Put the portrait over a solid background to process lighting
     if theme == "dark":
         bg = Image.new("RGBA", crop.size, "black")
         bg.alpha_composite(crop)
@@ -195,6 +206,9 @@ def portrait_points(theme: str, rng: np.random.Generator) -> np.ndarray:
         prepared = ImageEnhance.Contrast(prepared).enhance(1.35)
         prepared = ImageEnhance.Brightness(prepared).enhance(1.05)
         prepared = prepared.filter(ImageFilter.UnsharpMask(radius=2.0, percent=160, threshold=1))
+        arr = np.asarray(prepared).astype(np.float32) / 255.0
+        arr = np.where(alpha > 0.5, np.maximum(arr ** 0.8, 0.17), 0.0)
+        prepared = Image.fromarray((arr * 255).astype("uint8"))
         select_lit = True
     else:
         bg = Image.new("RGBA", crop.size, "white")
@@ -211,6 +225,7 @@ def portrait_points(theme: str, rng: np.random.Generator) -> np.ndarray:
     if theme == "dark":
         active &= alpha > 0.08
 
+    # Keep the full 300×340 lattice — skipping 2×2 cells was the soft/blurry look.
     ys, xs = np.where(active)
     if len(xs) == 0:
         return np.zeros((0, 2), dtype=np.float32)
@@ -221,7 +236,7 @@ def portrait_points(theme: str, rng: np.random.Generator) -> np.ndarray:
 
 
 def logo_silhouette_points(image: Image.Image) -> np.ndarray:
-    """Devuelve los píxeles visibles del logo en el espacio visual del retrato."""
+    """Return every visible logo pixel in the portrait frame's coordinate space."""
     alpha = np.asarray(image.getchannel("A"))
     ys, xs = np.where(alpha > 127)
     return np.column_stack((89 + xs * 0.675, 188 + ys * 0.675)).astype(np.float32)
@@ -230,16 +245,16 @@ def logo_silhouette_points(image: Image.Image) -> np.ndarray:
 def sample_logo_points(
     image: Image.Image, rng: np.random.Generator, count: int
 ) -> np.ndarray:
-    """Selecciona puntos de destino desde la silueta del logo."""
+    """Choose travellers from a silhouette in the portrait frame's visual space."""
     points = logo_silhouette_points(image)
     if not len(points):
-        raise ValueError("el ícono no tiene píxeles visibles")
+        raise ValueError("icon has no visible pixels")
     chosen = rng.choice(len(points), count, replace=len(points) < count)
     return points[chosen]
 
 
 def transport(source: np.ndarray, target: np.ndarray) -> np.ndarray:
-    """Ordena puntos destino por asignación de menor costo desde el origen."""
+    """Order target points by minimum-cost assignment from source points."""
     rows, cols = linear_sum_assignment(cdist(source, target, metric="sqeuclidean"))
     ordered = np.empty_like(target)
     ordered[rows] = target[cols]
@@ -251,11 +266,12 @@ def num(value: float) -> str:
 
 
 def time_num(value: float) -> str:
+    """Format SMIL timeline values without collapsing adjacent keyframes."""
     return f"{value:.4f}".rstrip("0").rstrip(".")
 
 
 def point_path(points: np.ndarray) -> str:
-    """Agrupa puntos horizontales adyacentes en trazos compactos de SVG."""
+    """Aggregate adjacent horizontal one-pixel dots into compact SVG path runs."""
     if not len(points):
         return ""
     integer = np.rint(points).astype(int)
@@ -274,10 +290,21 @@ def point_path(points: np.ndarray) -> str:
 
 
 def particle_path(points: np.ndarray) -> str:
-    """Renderiza partículas independientes de 1 píxel."""
+    """Render independent one-pixel particles without joining adjacent dots."""
     integer = np.rint(points).astype(int)
     unique = sorted({(int(x), int(y)) for x, y in integer}, key=lambda p: (p[1], p[0]))
     return "".join(f"M{x} {y}h1" for x, y in unique)
+
+
+def dotted_leader(x1: float, x2: float, y: float) -> str:
+    if x2 <= x1:
+        return ""
+    return "".join(f"M{x} {num(y)}h1" for x in np.arange(x1, x2, 5.0))
+
+
+def text_width(text: str, font_size: float) -> float:
+    """Stable monospace width used both for textLength and leader placement."""
+    return len(text) * font_size * 0.605
 
 
 def animate_values(points: list[np.ndarray], index: int) -> str:
@@ -296,10 +323,12 @@ def render_svg(
     source = portrait[rng.choice(len(portrait), n, replace=False)]
     targets: list[np.ndarray] = []
     current = source
-    for _, points in logo_points.items():
+    for name, points in logo_points.items():
         current = transport(current, points[:n])
         targets.append(current)
 
+    # Three seconds of portrait, then transitions and full-logo holds. Returning
+    # to the portrait keeps the loop seamless.
     times = [0.0, 3.0]
     frames = [source, source]
     for target in targets:
@@ -316,12 +345,17 @@ def render_svg(
         '<svg xmlns="http://www.w3.org/2000/svg" '
         f'width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         'aria-labelledby="title desc">',
-        '<title id="title">Perfil animado de Santiago Pertuz</title>',
-        '<desc id="desc">Retrato animado en puntos y siluetas de herramientas de desarrollo.</desc>',
+        "<title id=\"title\">Perfil de Santiago Pertuz</title>",
+        '<desc id="desc">Perfil animado con retrato en puntos, logo de VS Code y timon. '
+        "</desc>",
         "<defs>",
         '<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">'
         f'<feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="{t["shadow"]}" '
         'flood-opacity=".28"/></filter>',
+        '<filter id="glow" x="-100%" y="-100%" width="300%" height="300%">'
+        f'<feGaussianBlur stdDeviation="3" result="b"/><feFlood flood-color="{t["chrome"]}" '
+        'flood-opacity=".35"/><feComposite in2="b" operator="in"/>'
+        '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
         '<clipPath id="visualClip"><rect x="49" y="124" width="390" height="414" rx="3"/></clipPath>',
         "</defs>",
         f'<rect width="{W}" height="{H}" rx="18" fill="{t["bg"]}"/>',
@@ -334,6 +368,7 @@ def render_svg(
         f'<text x="590" y="43" text-anchor="middle" fill="{t["muted"]}" '
         'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" '
         'letter-spacing=".4">vim perfil</text>',
+        # Left visual frame.
         f'<rect x="35" y="88" width="418" height="472" rx="6" fill="{t["panel2"]}" '
         f'stroke="{t["line"]}"/>',
         f'<path d="M35 124H453" stroke="{t["line"]}"/>',
@@ -345,9 +380,12 @@ def render_svg(
         f'<path d="M49 141h12M49 141v12M439 141h-12M439 141v12M49 539h12M49 539v-12'
         f'M439 539h-12M439 539v-12" fill="none" stroke="{t["chrome"]}" opacity=".55"/>',
         '<g clip-path="url(#visualClip)" shape-rendering="crispEdges">',
+        # Loop layer stays visible at t=0 so camo/static first frames still show the face.
+        # Intro duplicate below shimmers on top, then hands off at 3.2s.
         '<g opacity="1">',
     ]
 
+    # Dense portrait drift moves toward the first logo in the current sequence.
     first_centroid = targets[0].mean(axis=0)
     band_ids = rng.integers(0, 94, size=len(portrait))
     noise = rng.normal(0, 4, size=(94, 2))
@@ -363,18 +401,21 @@ def render_svg(
         drift_opacity = [".94", ".94", "0", "0"]
         drift_opacity.extend(["0"] * (len(frames) - len(drift_opacity) - 1))
         drift_opacity.append(".94")
+        drift_position_values = ";".join(drift_positions)
+        drift_opacity_values = ";".join(drift_opacity)
         d = point_path(pts)
         parts.append(
             f'<path d="{d}" fill="none" stroke="{t["portrait"]}" stroke-width="1" '
             'opacity=".94">'
             f'<animateTransform attributeName="transform" type="translate" begin="{INTRO_SECONDS}s" '
             f'dur="{loop_duration}s" repeatCount="indefinite" calcMode="linear" '
-            f'keyTimes="{key_times}" values="{";".join(drift_positions)}"/>'
+            f'keyTimes="{key_times}" values="{drift_position_values}"/>'
             f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{loop_duration}s" '
             f'repeatCount="indefinite" keyTimes="{key_times}" '
-            f'values="{";".join(drift_opacity)}"/></path>'
+            f'values="{drift_opacity_values}"/></path>'
         )
 
+    # Optimal-transport travellers, represented as tiny path squares (never glyphs).
     for i in range(n):
         positions = animate_values(frames, i)
         parts.append(
@@ -387,7 +428,9 @@ def render_svg(
             f'values="{opacity_values}"/></path>'
         )
 
-    for index, (_, particles) in enumerate(logo_hold_particles.items()):
+    # Travellers give the transition its motion. A denser particle cloud takes
+    # over when they arrive, preserving the dithered look during each logo hold.
+    for index, (name, particles) in enumerate(logo_hold_particles.items()):
         visible = ["0"] * len(frames)
         visible[index * 2 + 2] = ".82"
         visible[index * 2 + 3] = ".82"
@@ -400,6 +443,7 @@ def render_svg(
         )
     parts.append("</g>")
 
+    # One-shot scattered intro: sixty random, interleaved point groups.
     intro_ids = rng.integers(0, 60, size=len(portrait))
     order = rng.permutation(60)
     starts = np.empty(60)
@@ -419,9 +463,11 @@ def render_svg(
     parts.extend(
         [
             "</g>",
+            # Small frame telemetry.
             f'<text x="58" y="551" fill="{t["muted"]}" '
             'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10">'
             f'PTS {len(portrait):05d} · FS/SERPENTINE</text>',
+            # Right information panel (Vim YAML editor view).
             f'<rect x="474" y="88" width="672" height="472" rx="6" fill="{t["panel2"]}" '
             f'stroke="{t["line"]}"/>',
             f'<path d="M474 124H1146" stroke="{t["line"]}"/>',
@@ -429,7 +475,7 @@ def render_svg(
             'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" '
             'font-weight="700" letter-spacing=".5">perfil.yml</text>',
             f'<text x="580" y="111" fill="{t["muted"]}" '
-            'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11"></text>',
+            'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">[YAML]</text>',
             f'<rect x="996" y="94" width="132" height="24" rx="12" fill="{t["chrome"]}" opacity=".16" '
             f'stroke="{t["chrome"]}"/>',
             f'<text x="1062" y="111" text-anchor="middle" fill="{t["chrome"]}" '
@@ -439,15 +485,15 @@ def render_svg(
     )
 
     row_y = 148.0
-    for idx, (indent, key, value) in enumerate(PROFILE_ROWS, 1):
+    for idx, (indent, key, value) in enumerate(YAML_ROWS, 1):
         line_num = f"{idx:2d}"
         if indent == 0:
             content = f'<tspan fill="{t["chrome"]}" font-weight="700">{html.escape(key)}:</tspan>'
             text_x = 525.0
         else:
             content = (
-                f'<tspan fill="{t["portrait"]}">{html.escape(key)}: </tspan>'
-                f'<tspan fill="{t["text"]}">{html.escape(value)}</tspan>'
+                f'<tspan fill="{t["key"]}">{html.escape(key)}: </tspan>'
+                f'<tspan fill="{t["value"]}">{html.escape(value)}</tspan>'
             )
             text_x = 542.0
 
@@ -463,6 +509,7 @@ def render_svg(
         )
         row_y += 21.5
 
+    # Vim status line at bottom of panel
     parts.extend(
         [
             f'<path d="M474 526H1146" stroke="{t["line"]}"/>',
@@ -475,7 +522,7 @@ def render_svg(
             f'<text x="740" y="547" fill="{t["muted"]}" '
             'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">[utf-8]</text>',
             f'<text x="1134" y="547" text-anchor="end" fill="{t["muted"]}" '
-            'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">14L, 482B  100%  14:1</text>',
+            'font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">17L, 640B  100%  17:1</text>',
             "</svg>",
         ]
     )
@@ -484,7 +531,7 @@ def render_svg(
 
 def main() -> None:
     if not SOURCE.exists():
-        raise SystemExit(f"Falta la imagen de origen: {SOURCE}")
+        raise SystemExit(f"Missing source portrait: {SOURCE}")
     ASSETS.mkdir(parents=True, exist_ok=True)
     logos = make_logos()
 
@@ -505,16 +552,16 @@ def main() -> None:
             for name, image in logos.items()
         }
         svg = render_svg(theme, portraits[theme], sampled, hold_particles, rng)
-        output = ASSETS / f"banner-{theme}.v9.svg"
+        output = ASSETS / f"banner-{theme}.v10.svg"
         output.write_text(svg, encoding="utf-8")
         byte_size = output.stat().st_size
         print(
             f"{output.relative_to(ROOT)}: {byte_size:,} bytes "
-            f"({byte_size / 1024:.1f} KiB), {len(portraits[theme]):,} puntos, "
-            f"{TRAVELLER_COUNT} viajeros"
+            f"({byte_size / 1024:.1f} KiB), {len(portraits[theme]):,} portrait dots, "
+            f"{TRAVELLER_COUNT} travellers"
         )
 
-    print(f"secuencia de animacion: {', '.join(logos)}")
+    print(f"animation sequence: {', '.join(logos)}")
 
 
 if __name__ == "__main__":
