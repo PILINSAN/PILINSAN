@@ -12,10 +12,10 @@
 <br>
 
 <a href="https://github.com/PILINSAN">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=26&amp;duration=2600&amp;pause=900&amp;color=F78CA0&amp;center=true&amp;vCenter=true&amp;width=900&amp;lines=Santiago+Pertuz+%E2%80%94+Desarrollador+y+Estudiante%3BDesarrollo+Web+%7C+APIs+%7C+E-Commerce%3BLUMINA+%E2%80%A2+ELITE+GAMES%3BBogota%2C+Colombia+%7C+%40PILINSAN" alt="Banner animado de Santiago Pertuz">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=26&amp;duration=2600&amp;pause=900&amp;color=C084FC&amp;center=true&amp;vCenter=true&amp;width=900&amp;lines=Santiago+Pertuz+%E2%80%94+Desarrollador+y+Estudiante%3BDesarrollo+Web+%7C+APIs+%7C+E-Commerce%3BLUMINA+%E2%80%A2+ELITE+GAMES%3BBogota%2C+Colombia+%7C+%40PILINSAN" alt="Banner animado de Santiago Pertuz">
 </a>
 
-<img src="https://komarev.com/ghpvc/?username=PILINSAN&style=flat&color=f78ca0&label=profile+views" alt="profile views">
+<img src="https://komarev.com/ghpvc/?username=PILINSAN&style=flat&color=a855f7&label=profile+views" alt="profile views">
 
 </div>
 
@@ -69,7 +69,7 @@
 
 ## `$ cat tech-stack`
 
-<table border="1" cellpadding="14" bgcolor="#17171c">
+<table border="1" cellpadding="14" bgcolor="#07050e">
   <thead>
     <tr>
       <th colspan="2" align="left"><code>PILINSAN:~$ cat tech-stack</code></th>
@@ -104,7 +104,7 @@
 
 ---
 
-## `$ kubectl get signals --all-namespaces`
+## `$ ./radar-stack`
 
 <p align="center">
   <picture>
@@ -129,13 +129,13 @@
 <div align="center">
 
 <a href="https://github.com/PILINSAN">
-  <img src="https://img.shields.io/badge/GitHub-f78ca0?style=for-the-badge&logo=github&logoColor=1a1a2e" alt="GitHub">
+  <img src="https://img.shields.io/badge/GitHub-a855f7?style=for-the-badge&logo=github&logoColor=000000" alt="GitHub">
 </a>&nbsp;&nbsp;
 <a href="https://www.linkedin.com/in/TU-LINKEDIN">
   <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
 </a>&nbsp;&nbsp;
 <a href="mailto:TU-CORREO@gmail.com">
-  <img src="https://img.shields.io/badge/Gmail-c7a4f5?style=for-the-badge&logo=gmail&logoColor=1a1a2e" alt="Gmail">
+  <img src="https://img.shields.io/badge/Gmail-c084fc?style=for-the-badge&logo=gmail&logoColor=000000" alt="Gmail">
 </a>
 
 </div>
