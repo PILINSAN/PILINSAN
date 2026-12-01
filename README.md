@@ -18,3 +18,108 @@
 <img src="https://komarev.com/ghpvc/?username=PILINSAN&style=flat&color=f78ca0&label=profile+views" alt="profile views">
 
 </div>
+
+---
+
+## `$ elite_games`
+
+<p align="center">
+  <img src="assets/elite-games-retro.gif" width="872" alt="Ventana retro animada con gato pixelado">
+</p>
+
+<div align="center">
+
+| Campo | Detalle — **ELITE GAMES** |
+| :--- | :--- |
+| **Función** | Gestor y catálogo web de videojuegos, administración de juegos y módulo PQRS |
+| **Frontend** | React · Vite · JavaScript / JSX |
+| **Backend** | Python · FastAPI · SQLAlchemy · Uvicorn |
+| **Base de datos y media** | MySQL · Cloudinary |
+| **Entorno y repositorios** | `venv` · `PILINSAN/Elite-Games---Front---End` (colaboración con Miguel Segura) |
+| **Estado** | Activo · en desarrollo continuo |
+
+</div>
+
+<br>
+
+<div align="center">
+
+## `$ cat tech-stack.yaml`
+
+<table border="1" cellpadding="14" bgcolor="#17171c">
+  <thead>
+    <tr>
+      <th colspan="2" align="left"><code>PILINSAN:~$ cat tech-stack.yaml</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%" valign="top"><code>├─ backend_y_apis:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=python,fastapi,nodejs" alt="Python, FastAPI y Node.js"><br>
+        <sub><code>Python · FastAPI · SQLAlchemy · Uvicorn</code></sub>
+      </td>
+      <td width="50%" valign="top"><code>├─ frontend_y_web:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=react,js,ts,tailwind" alt="React, JavaScript, TypeScript y Tailwind CSS"><br>
+        <sub><code>React · Vite · JSX / JavaScript · TypeScript · Tailwind CSS</code></sub>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" valign="top"><code>╰─ nube_y_herramientas:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=cloudflare,git,github,vscode" alt="Cloudflare, Git, GitHub y VS Code"><br>
+        <sub><code>MySQL · Cloudinary · Cloudflare Workers · Git · GitHub</code></sub>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="2"><code>estado: activo&nbsp;&nbsp;·&nbsp;&nbsp;proyecto_destacado: ELITE GAMES</code></td>
+    </tr>
+  </tfoot>
+</table>
+
+</div>
+
+---
+
+## `$ kubectl get signals --all-namespaces`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/radar-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/radar-light.svg">
+    <img src="assets/radar-dark.svg" width="390" alt="Radar de habilidades técnicas">
+  </picture>&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/radar-langs-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/radar-langs-light.svg">
+    <img src="assets/radar-langs-dark.svg" width="370" alt="Radar de lenguajes">
+  </picture>
+</p>
+
+<p align="center"><sub><code>signals: skill_radar · language_stack_radar · estado: activo</code></sub></p>
+
+---
+
+<!-- SOCIALS -->
+## `$ connect --socials`
+
+<div align="center">
+
+<a href="https://github.com/PILINSAN">
+  <img src="https://img.shields.io/badge/GitHub-f78ca0?style=for-the-badge&logo=github&logoColor=1a1a2e" alt="GitHub">
+</a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/TU-LINKEDIN">
+  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
+</a>&nbsp;&nbsp;
+<a href="mailto:TU-CORREO@gmail.com">
+  <img src="https://img.shields.io/badge/Gmail-c7a4f5?style=for-the-badge&logo=gmail&logoColor=1a1a2e" alt="Gmail">
+</a>
+
+</div>
+
+<br>
+<br>
+
+<div align="center">
+<sub>Santiago Pertuz · Bogota, Colombia · @PILINSAN</sub>
+</div>

@@ -58,9 +58,9 @@ YAML_ROWS = [
 
 THEMES = {
     "dark": {
-        "bg":      "#07000D",
-        "panel":   "#0B0014",
-        "panel2":  "#0F0719",
+        "bg":      "#000000",
+        "panel":   "#030006",
+        "panel2":  "#05000A",
         "line":    "#4C2A85",
         "muted":   "#8B6FD0",
         "text":    "#F0E6F0",
@@ -561,6 +561,8 @@ def main() -> None:
             f"{TRAVELLER_COUNT} travellers"
         )
 
+    dark = (ASSETS / "banner-dark.v10.svg").read_text(encoding="utf-8")
+    (ASSETS / "banner-light.v10.svg").write_text(dark, encoding="utf-8")
     print(f"animation sequence: {', '.join(logos)}")
 
 
