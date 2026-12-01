@@ -57,7 +57,7 @@
 | **Función** | Tienda online (Storefront v1 - Colombia) con catálogo Shopify y pedidos contraentrega por WhatsApp |
 | **Stack** | TanStack Start · Nitro · React · TypeScript · Tailwind CSS |
 | **Integración** | Shopify Storefront API + flujo de pedidos contraentrega por WhatsApp |
-| **Despliegue** | Cloudflare Workers (`pilinsan-lumina-web-v1.lumina-colombia.workers.dev`) |
+| **Despliegue** | Cloudflare Workers ([pilinsan-lumina-web-v1.lumina-colombia.workers.dev](https://pilinsan-lumina-web-v1.lumina-colombia.workers.dev/)) |
 | **Repositorio** | `PILINSAN/lumina-web-v1` |
 | **Estado** | Activo · desplegado en producción |
 
